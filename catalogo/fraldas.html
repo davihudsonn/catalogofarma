@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo - Farmácia</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+/* ===== BODY ===== */
+
+body{
+  background: linear-gradient(to bottom, #f5f7fb, #eef3ff);
+  overflow-x: hidden;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  background: linear-gradient(135deg, #1E4FA8, #2F6FDB);
+
+  color: white;
+
+  padding: 35px 20px;
+
+  text-align: center;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+
+  animation: fadeDown 1s ease;
+}
+
+header h1{
+  font-size: 46px;
+  margin-bottom: 10px;
+}
+
+/* ===== NAV ===== */
+
+nav{
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+
+  background: rgba(47,111,219,0.95);
+
+  padding: 18px;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+nav a{
+  color: white;
+  text-decoration: none;
+
+  font-weight: bold;
+
+  transition: 0.3s;
+
+  position: relative;
+}
+
+nav a::after{
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -6px;
+
+  width: 0%;
+  height: 2px;
+
+  background: white;
+
+  transition: 0.3s;
+}
+
+nav a:hover::after{
+  width: 100%;
+}
+
+nav a:hover{
+  color: #dbeafe;
+
+  transform: translateY(-2px);
+}
+.pesquisa-box{
+  width:100%;
+  display:flex;
+  justify-content:center;
+
+  padding:35px 20px 10px;
+}
+
+.pesquisa-box input{
+  width:100%;
+  max-width:600px;
+
+  padding:16px 22px;
+
+  border:none;
+
+  border-radius:15px;
+
+  font-size:16px;
+
+  outline:none;
+
+  background:white;
+
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+  transition:0.3s;
+}
+
+.pesquisa-box input:focus{
+  transform:translateY(-2px);
+
+  box-shadow:0 12px 25px rgba(30,79,168,0.18);
+
+  border:2px solid #2F6FDB;
+}
+/* ===== CONTAINER ===== */
+
+.container{
+  padding: 60px 7%;
+}
+
+/* ===== TITULO ===== */
+
+.titulo{
+  font-size: 45px;
+
+  margin-bottom: 35px;
+
+  color: #1E4FA8;
+
+  position: relative;
+
+  display: inline-block;
+}
+
+.titulo::after{
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -10px;
+
+  width: 70%;
+  height: 5px;
+
+  background: #2F6FDB;
+
+  border-radius: 20px;
+}
+
+/* ===== GRID ===== */
+
+.produtos{
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+  gap:25px;
+}
+
+/* ===== CARD ===== */
+
+.card{
+  background:white;
+
+  border-radius:22px;
+
+  padding:20px;
+
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+  transition:0.4s ease;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:15px;
+
+  align-items:center;
+  text-align:center;
+
+  position: relative;
+
+  overflow: hidden;
+
+  animation: fadeUp 1s ease;
+}
+
+.card::before{
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:-100%;
+
+  width:100%;
+  height:100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.4),
+    transparent
+  );
+
+  transition:0.8s;
+}
+
+.card:hover::before{
+  left:100%;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+
+  box-shadow:0 20px 35px rgba(0,0,0,0.12);
+}
+
+/* ===== IMAGEM ===== */
+
+.card img{
+  width:200px;
+  height:300px;
+
+  object-fit:cover;
+
+  border-radius:15px;
+
+  transition:0.4s;
+}
+
+.card:hover img{
+  transform: scale(1.05);
+}
+
+/* ===== TEXTO ===== */
+
+.card h3{
+  font-size:20px;
+
+  color:#0f172a;
+
+  line-height:1.5;
+}
+
+.card p{
+  font-size:15px;
+
+  color:#475569;
+}
+
+.preco{
+  color:#1E4FA8;
+
+  font-weight:bold;
+
+  font-size:24px;
+}
+
+/* ===== BOTÃO ===== */
+
+button{
+  width:100%;
+
+  padding:13px;
+
+  border:none;
+
+  background: linear-gradient(135deg,#1E4FA8,#2F6FDB);
+
+  color:white;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  transition:0.3s;
+
+  font-size:15px;
+}
+
+button:hover{
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 20px rgba(30,79,168,0.3);
+}
+
+/* ===== MODAL ===== */
+/* ===== MODAL ===== */
+
+.modal{
+  display:none;
+
+  position:fixed;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100%;
+
+  background:rgba(0,0,0,0.65);
+
+  justify-content:center;
+  align-items:center;
+
+  z-index:2000;
+
+  padding:20px;
+
+  animation: fadeModal 0.3s ease;
+}
+
+.modal-content{
+  background:white;
+
+  width:100%;
+  max-width:650px;
+
+  max-height:90vh;
+
+  overflow-y:auto;
+
+  padding:25px;
+
+  border-radius:25px;
+
+  text-align:center;
+
+  position:relative;
+
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+
+  animation: modalZoom 0.4s ease;
+}
+
+/* barra de rolagem bonita */
+
+.modal-content::-webkit-scrollbar{
+  width:8px;
+}
+
+.modal-content::-webkit-scrollbar-thumb{
+  background:#2F6FDB;
+  border-radius:10px;
+}
+
+/* IMAGEM */
+
+.modal-content img{
+  width:100%;
+  max-width:320px;
+
+  height:auto;
+
+  object-fit:cover;
+
+  border-radius:18px;
+
+  margin-bottom:20px;
+
+  transition:0.4s;
+}
+
+.modal-content img:hover{
+  transform: scale(1.03);
+}
+
+/* TITULO */
+
+.modal-content h2{
+  font-size:30px;
+
+  color:#0f172a;
+
+  margin-bottom:15px;
+
+  line-height:1.4;
+}
+
+/* DESCRIÇÃO */
+
+.modal-content p{
+  font-size:17px;
+
+  color:#475569;
+
+  line-height:1.8;
+
+  margin-top:10px;
+}
+
+/* BOTÃO FECHAR */
+
+.fechar{
+  position:absolute;
+
+  top:12px;
+  right:18px;
+
+  font-size:34px;
+
+  cursor:pointer;
+
+  color:#334155;
+
+  transition:0.3s;
+
+  z-index:10;
+}
+
+.fechar:hover{
+  transform: rotate(90deg) scale(1.1);
+
+  color:#ef4444;
+}
+
+/* PREÇO */
+
+.modal-preco{
+  margin-top:20px;
+
+  font-size:30px;
+
+  color:#0056f5;
+
+  font-weight:bold;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+  background: linear-gradient(135deg,#1E4FA8,#163d82);
+
+  color:white;
+
+  text-align:center;
+
+  padding:35px 20px;
+
+  margin-top:60px;
+}
+
+footer h3{
+  margin-bottom:10px;
+
+  font-size:30px;
+}
+
+footer p{
+  margin:10px 0;
+
+  line-height:1.7;
+
+  opacity:0.95;
+}
+
+footer hr{
+  margin:25px auto;
+
+  width:80%;
+
+  border:0;
+
+  border-top:1px solid rgba(255,255,255,0.3);
+}
+
+footer a{
+  color:white;
+
+  text-decoration:none;
+
+  transition:0.3s;
+}
+
+footer a:hover{
+  color:#99f6e4;
+}
+
+/* ===== ANIMAÇÕES ===== */
+
+@keyframes fadeDown{
+  from{
+    opacity:0;
+    transform:translateY(-40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes modalZoom{
+  from{
+    opacity:0;
+    transform:scale(0.85);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes fadeModal{
+  from{
+    opacity:0;
+  }
+
+  to{
+    opacity:1;
+  }
+}
+
+/* ===== RESPONSIVO ===== */
+
+@media(max-width:768px){
+
+  .container{
+    padding:40px 20px;
+  }
+
+  .titulo{
+    font-size:36px;
+  }
+
+  .card img{
+    width:100%;
+    height:auto;
+  }
+
+  .modal-content{
+    padding:20px;
+  }
+
+  .modal-content h2{
+    font-size:28px;
+  }
+
+  .modal-content p{
+    font-size:16px;
+  }
+
+  .modal-preco{
+    font-size:28px;
+  }
+
+  nav{
+    flex-wrap:wrap;
+    gap:15px;
+  }
+
+  header h1{
+    font-size:34px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Farmácia Menor Preço</h1>
+</header>
+
+<nav>
+  <a href="index.html">Página Inicial</a>
+  <a href="medicacao.html">Medicações</a>
+  <a href="fraldas.html">Fraldas</a>
+  <a href="cosmeticos.html">Cosméticos</a>
+</nav>
+<div class="pesquisa-box">
+  <input 
+    type="text" 
+    id="pesquisa" 
+    placeholder="Pesquisar..."
+    onkeyup="pesquisarProdutos()"
+  >
+</div>
+
+<div class="container">
+
+  <h2 class="titulo">Fraldas</h2>
+
+  <div class="produtos" id="produtos"></div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+
+    <span class="fechar" onclick="fecharModal()">&times;</span>
+
+    <img id="modal-img">
+    <h2 id="modal-nome"></h2>
+    <p id="modal-desc"></p>
+    <div class="modal-preco" id="modal-preco"></div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+  <h3>Farmácia Menor Preço</h3>
+
+  <p>
+    Cuidando da sua saúde com qualidade,
+    confiança e os melhores preços.
+  </p>
+
+ <p>
+  <a href="https://maps.app.goo.gl/swaZQ5QCpPo2FYMi9" target="_blank">
+    📍 São Luís - MA
+  </a>
+</p>
+  <p>📞 (98) 98104-4497</p>
+
+  <p>📧 contato@farmaciamenorpreco.com</p>
+
+  <hr>
+
+  <p>© 2026 Farmácia Menor Preço - Todos os direitos reservados.</p>
+
+</footer>
+
+<script>
+
+const produtos = [
+  {
+    nome:"FRALDA BIG FRAL P/M c/7",
+    descricao: "Fralda geriátrica descartável tamanho P/M, indicada para incontinência leve a moderada. Oferece alta absorção, conforto e ajuste anatômico ao corpo.",
+    preco:24.00,
+    imagem:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcS_eu5pRJ9d2GkFryZb0Ni92ko6opN2rhPBC1vxA_s1jwfO7wXctbxrbg6qWeOdoXj12SfWsHrAgk0VQWqafptTDzMVimVtOUKPypaSZTBag1eXGoQbHCCtlO7jKz__LCKG_30Dgg&usqp=CAc"
+  },
+  {
+    nome:"FRALDA CONFORT MASTER EG c/7",
+    descricao: "Fralda geriátrica descartável tamanho EG, desenvolvida para alta absorção e proteção prolongada, garantindo conforto e segurança contra vazamentos.",
+    preco:20.00,
+    imagem:"https://images.tcdn.com.br/img/img_prod/1066304/fralda_geriatrica_confort_master_regular_eg_7und_2133_1_19976092c8d6d67ae61a48ac68330f2c.png"
+  },
+  {
+    nome:"FRALDA CREMER XG c/14",
+    descricao: "Fralda descartável infantil tamanho XG, com barreiras antivazamento e ajuste confortável, ideal para uso diário com maior segurança e proteção.",
+    preco:23.00,
+    imagem:"https://gbarbosa.vtexassets.com/arquivos/ids/272205/68f0465e6d5c5805e19de250.jpg?v=638961739247370000"
+  },
+  {
+    nome:"ABSORVENTE GERIAMAX PÓS-PARTO/PÓS-CIRÚRGICO c/20",
+    descricao: "Absorvente geriátrico e pós-parto/pós-cirúrgico, indicado para alta absorção e proteção em situações de recuperação e necessidades especiais.",
+    preco:19.50,
+    imagem:"https://m.magazineluiza.com.br/a-static/420x420/absorvente-geriatrico-pos-parto-geriamax-20-un-incontinencia-absorcao-maxima-suavidade-e-conforto-naturalmente/sniperdistribuidora/3373-1/587d32b79e7f92a862104038baeb3d7c.jpeg"
+  },
+{
+  nome:"FRALDA PLENTY CARE PANTS P/M c/16",
+  descricao:"Fralda geriátrica tipo pants indicada para incontinência urinária moderada a intensa. Possui ajuste confortável ao corpo, alta absorção e barreiras antivazamento para maior proteção e segurança no dia a dia.",
+  preco:46.00,
+  imagem:"https://io.convertiez.com.br/m/farmaciabrito/shop/products/images/101473/medium/fralda-plenty-care-pants-pm-16-un_27526.png"
+},
+{
+  nome:"FRALDA PLENTY CARE PANTS P/M c/32",
+  descricao:"Fralda geriátrica tipo pants com tecnologia de alta absorção, proporcionando conforto, discrição e proteção prolongada contra vazamentos. Ideal para uso diário.",
+  preco:87.00,
+  imagem:"https://io.convertiez.com.br/m/farmaciasilvarocha/shop/products/images/32334/medium/fral-plenty-care-pants-pm-32un_33241.png"
+},
+{
+  nome:"FRALDA CONFORT MASTER M c/30",
+  descricao:"Fralda geriátrica indicada para incontinência urinária, oferecendo alta absorção, toque suave e ajuste anatômico para maior conforto e proteção prolongada.",
+  preco:70.00,
+  imagem:"https://images.tcdn.com.br/img/img_prod/1066304/fralda_geriatrica_confort_master_economica_m_30und_2136_1_aebf4bc052a1d16d32e08ca784de39be.png"
+},
+{
+  nome:"FRALDA GERIAMAX M c/20",
+  descricao:"Fralda geriátrica desenvolvida para proporcionar conforto, segurança e alta absorção. Conta com barreiras antivazamento e ajuste anatômico ao corpo.",
+  preco:46.00,
+  imagem:"https://precopopular.vtexassets.com/arquivos/ids/229028/748227%20Fralda%20Incontinencia%20Adulto%20Geriamax%20M%2020%20Unidades.jpg.jpg?v=638808334769700000"
+},
+{
+  nome:"FRALDA BABYSEC PREMIUM SHORTINHO HIPER M c/60",
+  descricao:"Fralda infantil tipo shortinho com ajuste confortável e alta absorção, ideal para manter o bebê seco e protegido por mais tempo durante o dia e a noite.",
+  preco:70.00,
+  imagem:"https://m.media-amazon.com/images/I/61IDOP72rZL._AC_SX679_.jpg"
+},
+{
+  nome:"FRALDA TURMA DA MONICA SHORTINHO JUMBO G c/16",
+  descricao:"Fralda infantil tipo shortinho prática e confortável, com ajuste anatômico e barreiras antivazamento que ajudam a manter o bebê protegido e sequinho.",
+  preco:23.00,
+  imagem:"https://nordildistribuidora.agilecdn.com.br/264033_1.jpg"
+},
+{
+  nome:"FRALDA TURMA DA MONICA SHORTINHO MEGA M c/34",
+  descricao:"Fralda infantil tipo shortinho com toque macio, excelente absorção e ajuste confortável, oferecendo liberdade de movimento e proteção contra vazamentos.",
+  preco:40.00,
+  imagem:"https://http2.mlstatic.com/D_678908-MLA99419819966_112025-C.jpg"
+},
+{
+  nome:"FRALDA BABYSEC FITA MEGA M c/38",
+  descricao:"Fralda infantil com fitas ajustáveis e alta absorção, proporcionando conforto, praticidade e proteção prolongada para o bebê.",
+  preco:40.00,
+  imagem:"https://m.media-amazon.com/images/I/612FCvCPlvL._AC_SX679_.jpg"
+},
+{
+  nome:"FRALDA TURMA DA MONICA RN c/18",
+  descricao:"Fralda indicada para recém-nascidos, desenvolvida com material macio e absorção eficiente para manter o bebê confortável e protegido desde os primeiros dias.",
+  preco:25.00,
+  imagem:"https://destro.fbitsstatic.net/img/p/fralda-turma-da-monica-baby-jumbinho-rn-18un-89712/276710-1.jpg?w=500&h=500&v=202502130819&qs=ignore"
+},
+{
+  nome:"ABSORVENTE CONFORT MASTER PÓS-PARTO/PÓS-CIRÚRGICO c/20",
+  descricao:"Absorvente indicado para uso pós-parto e pós-cirúrgico, oferecendo alta absorção, conforto e proteção para maior segurança durante o período de recuperação.",
+  preco:15.00,
+  imagem:"https://acdn-us.mitiendanube.com/stores/002/428/534/products/tmp_b64_1e8d3068-a45b-435a-ba1f-adf9ba415a5c_2428534_2528103-96f38f1c0c5d75399f17763665626181-1024-1024.webp"
+},
+{
+  nome:"FRALDA SCOOBYDOO SHORTINHO JUMBINHO G c/16",
+  descricao:"Fralda infantil tipo shortinho com ajuste confortável e absorção eficiente, proporcionando proteção contra vazamentos e liberdade de movimento para o bebê.",
+  preco:20.00,
+  imagem:"https://www.ccmindustria.com.br/imagens/produtos/f6a0a59219a5997bd18226cb72b9a87d.png"
+},
+{
+  nome:"FRALDA MAMYPOKO SHORTINHO G c/28",
+  descricao:"Fralda infantil tipo shortinho com tecnologia de alta absorção, ajuste anatômico e toque suave, ideal para manter o bebê seco e confortável por mais tempo.",
+  preco:38.00,
+  imagem:"https://omundodasfraldas.com.br/wp-content/uploads/2024/08/9937-0.webp"
+},
+];
+
+const container = document.getElementById("produtos");
+
+function renderizarProdutos(lista){
+  
+  container.innerHTML = "";
+
+  lista.forEach(p => {
+
+    container.innerHTML += `
+    <div class="card">
+
+      <img src="${p.imagem}">
+      <h3>${p.nome}</h3>
+
+      <div class="preco">
+        R$ ${p.preco.toFixed(2).replace(".", ",")}
+      </div>
+
+      <button onclick="abrirModal('${p.nome}','${p.descricao}','R$ ${p.preco.toFixed(2).replace(".", ",")}','${p.imagem}')">
+        Ver Produto
+      </button>
+
+    </div>
+    `;
+  });
+
+}
+
+renderizarProdutos(produtos);
+
+function abrirModal(nome, desc, preco, img){
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("modal-nome").innerText=nome;
+  document.getElementById("modal-desc").innerText=desc;
+  document.getElementById("modal-preco").innerText=preco;
+  document.getElementById("modal-img").src=img;
+}
+
+function fecharModal(){
+  document.getElementById("modal").style.display="none";
+}
+function pesquisarProdutos(){
+
+  const valor = document
+    .getElementById("pesquisa")
+    .value
+    .toLowerCase();
+
+  const filtrados = produtos.filter(produto => 
+    produto.nome.toLowerCase().includes(valor)
+  );
+
+  renderizarProdutos(filtrados);
+
+}
+
+</script>
+
+</body>
+</html>

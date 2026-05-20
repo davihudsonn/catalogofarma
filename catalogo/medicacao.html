@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo - Farmácia</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+/* ===== BODY ===== */
+
+body{
+  background: linear-gradient(to bottom, #f5f7fb, #eef3ff);
+  overflow-x: hidden;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  background: linear-gradient(135deg, #1E4FA8, #2F6FDB);
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+
+  animation: fadeDown 1s ease;
+}
+
+header h1{
+  font-size: 46px;
+  margin-bottom: 10px;
+}
+
+/* ===== NAV ===== */
+
+nav{
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+
+  background: rgba(47,111,219,0.95);
+
+  padding: 18px;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+nav a{
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+
+  transition: 0.3s;
+
+  position: relative;
+}
+
+nav a::after{
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+
+  width: 0%;
+  height: 2px;
+
+  background: white;
+
+  transition: 0.3s;
+}
+
+nav a:hover::after{
+  width: 100%;
+}
+
+nav a:hover{
+  color: #dbeafe;
+  transform: translateY(-2px);
+}
+/* ===== PESQUISA ===== */
+
+.pesquisa-box{
+  width:100%;
+  display:flex;
+  justify-content:center;
+
+  padding:35px 20px 10px;
+}
+
+.pesquisa-box input{
+  width:100%;
+  max-width:600px;
+
+  padding:16px 22px;
+
+  border:none;
+
+  border-radius:15px;
+
+  font-size:16px;
+
+  outline:none;
+
+  background:white;
+
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+  transition:0.3s;
+}
+
+.pesquisa-box input:focus{
+  transform:translateY(-2px);
+
+  box-shadow:0 12px 25px rgba(30,79,168,0.18);
+
+  border:2px solid #2F6FDB;
+}
+
+/* ===== CONTAINER ===== */
+
+.container{
+  padding: 60px 7%;
+}
+
+/* ===== TITULO ===== */
+
+.titulo{
+  font-size: 45px;
+  margin-bottom: 35px;
+
+  color: #1E4FA8;
+
+  position: relative;
+
+  display: inline-block;
+}
+
+.titulo::after{
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+
+  width: 70%;
+  height: 5px;
+
+  background: #2F6FDB;
+
+  border-radius: 20px;
+}
+
+/* ===== GRID ===== */
+
+.produtos{
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+  gap:25px;
+}
+
+/* ===== CARD ===== */
+
+.card{
+  background:white;
+
+  border-radius:22px;
+
+  padding:20px;
+
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+  transition:0.4s ease;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:15px;
+
+  align-items:center;
+  text-align:center;
+
+  position: relative;
+
+  overflow: hidden;
+
+  animation: fadeUp 1s ease;
+}
+
+.card::before{
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:-100%;
+
+  width:100%;
+  height:100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.4),
+    transparent
+  );
+
+  transition:0.8s;
+}
+
+.card:hover::before{
+  left:100%;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+
+  box-shadow:0 20px 35px rgba(0,0,0,0.12);
+}
+
+/* ===== IMAGEM ===== */
+
+.card img{
+  width:200px;
+  height:300px;
+
+  object-fit:cover;
+
+  border-radius:15px;
+
+  transition:0.4s;
+}
+
+.card:hover img{
+  transform: scale(1.05);
+}
+
+/* ===== TEXTOS ===== */
+
+.card h3{
+  font-size:20px;
+  color:#0f172a;
+}
+
+.card p{
+  font-size:15px;
+  color:#475569;
+}
+
+.preco{
+  color:#1E4FA8;
+  font-weight:bold;
+  font-size:24px;
+}
+
+/* ===== BOTÃO ===== */
+
+button{
+  width:100%;
+
+  padding:13px;
+
+  border:none;
+
+  background: linear-gradient(135deg,#1E4FA8,#2F6FDB);
+
+  color:white;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  transition:0.3s;
+
+  font-size:15px;
+}
+
+button:hover{
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 20px rgba(30,79,168,0.3);
+}
+
+/* ===== MODAL ===== */
+
+/* ===== MODAL ===== */
+
+.modal{
+  display:none;
+
+  position:fixed;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100%;
+
+  background:rgba(0,0,0,0.65);
+
+  justify-content:center;
+  align-items:center;
+
+  z-index:2000;
+
+  padding:20px;
+
+  animation: fadeModal 0.3s ease;
+}
+
+.modal-content{
+  background:white;
+
+  width:100%;
+  max-width:650px;
+
+  max-height:90vh;
+
+  overflow-y:auto;
+
+  padding:25px;
+
+  border-radius:25px;
+
+  text-align:center;
+
+  position:relative;
+
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+
+  animation: modalZoom 0.4s ease;
+}
+
+/* barra de rolagem bonita */
+
+.modal-content::-webkit-scrollbar{
+  width:8px;
+}
+
+.modal-content::-webkit-scrollbar-thumb{
+  background:#2F6FDB;
+  border-radius:10px;
+}
+
+/* IMAGEM */
+
+.modal-content img{
+  width:100%;
+  max-width:320px;
+
+  height:auto;
+
+  object-fit:cover;
+
+  border-radius:18px;
+
+  margin-bottom:20px;
+
+  transition:0.4s;
+}
+
+.modal-content img:hover{
+  transform: scale(1.03);
+}
+
+/* TITULO */
+
+.modal-content h2{
+  font-size:30px;
+
+  color:#0f172a;
+
+  margin-bottom:15px;
+
+  line-height:1.4;
+}
+
+/* DESCRIÇÃO */
+
+.modal-content p{
+  font-size:17px;
+
+  color:#475569;
+
+  line-height:1.8;
+
+  margin-top:10px;
+}
+
+/* BOTÃO FECHAR */
+
+.fechar{
+  position:absolute;
+
+  top:12px;
+  right:18px;
+
+  font-size:34px;
+
+  cursor:pointer;
+
+  color:#334155;
+
+  transition:0.3s;
+
+  z-index:10;
+}
+
+.fechar:hover{
+  transform: rotate(90deg) scale(1.1);
+
+  color:#ef4444;
+}
+
+/* PREÇO */
+
+.modal-preco{
+  margin-top:20px;
+
+  font-size:30px;
+
+  color:#0056f5;
+
+  font-weight:bold;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+  background: linear-gradient(135deg,#1E4FA8,#163d82);
+
+  color:white;
+
+  text-align:center;
+
+  padding:35px 20px;
+
+  margin-top:60px;
+}
+
+footer h3{
+  margin-bottom:10px;
+  font-size:30px;
+}
+
+footer p{
+  margin:10px 0;
+
+  line-height:1.7;
+
+  opacity:0.95;
+}
+
+footer hr{
+  margin:25px auto;
+
+  width:80%;
+
+  border:0;
+
+  border-top:1px solid rgba(255,255,255,0.3);
+}
+
+footer a{
+  color:white;
+  text-decoration:none;
+
+  transition:0.3s;
+}
+
+footer a:hover{
+  color:#99f6e4;
+}
+
+/* ===== ANIMAÇÕES ===== */
+
+@keyframes fadeDown{
+  from{
+    opacity:0;
+    transform:translateY(-40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes modalZoom{
+  from{
+    opacity:0;
+    transform:scale(0.85);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes fadeModal{
+  from{
+    opacity:0;
+  }
+
+  to{
+    opacity:1;
+  }
+}
+
+/* ===== RESPONSIVO ===== */
+
+@media(max-width:768px){
+
+  .container{
+    padding:40px 20px;
+  }
+
+  .titulo{
+    font-size:36px;
+  }
+
+  .card img{
+    width:100%;
+    height:auto;
+  }
+
+  .modal-content{
+    padding:20px;
+  }
+
+  .modal-content h2{
+    font-size:28px;
+  }
+
+  .modal-content p{
+    font-size:16px;
+  }
+
+  .modal-preco{
+    font-size:28px;
+  }
+
+  nav{
+    flex-wrap:wrap;
+    gap:15px;
+  }
+
+  header h1{
+    font-size:34px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Farmácia Menor Preço</h1>
+</header>
+
+<nav>
+  <a href="index.html">Página Inicial</a>
+  <a href="medicacao.html">Medicações</a>
+  <a href="fraldas.html">Fraldas</a>
+  <a href="cosmeticos.html">Cosméticos</a>
+</nav>
+<div class="pesquisa-box">
+  <input 
+    type="text" 
+    id="pesquisa" 
+    placeholder="Pesquisar..."
+    onkeyup="pesquisarProdutos()"
+  >
+</div>
+
+<div class="container">
+
+  <h2 class="titulo">Medicamentos</h2>
+
+  <div class="produtos" id="produtos"></div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+
+    <span class="fechar" onclick="fecharModal()">&times;</span>
+
+    <img id="modal-img">
+    <h2 id="modal-nome"></h2>
+    <p id="modal-desc"></p>
+    <div class="modal-preco" id="modal-preco"></div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+  <h3>Farmácia Menor Preço</h3>
+
+  <p>
+    Cuidando da sua saúde com qualidade,
+    confiança e os melhores preços.
+  </p>
+
+ <p>
+  <a href="https://maps.app.goo.gl/swaZQ5QCpPo2FYMi9" target="_blank">
+    📍 São Luís - MA
+  </a>
+</p>
+  <p>📞 (98) 98104-4497</p>
+
+  <p>📧 contato@farmaciamenorpreco.com</p>
+
+  <hr>
+
+  <p>© 2026 Farmácia Menor Preço - Todos os direitos reservados.</p>
+
+</footer>
+<script>
+
+const produtos = [
+  {
+    nome:"DIAD 1,5mg",
+    descricao:"Medicamento hormonal em comprimidos. Indicado para uso sob prescrição médica, conforme necessidade terapêutica individual. Posologia: uso exclusivo sob orientação profissional, variando conforme indicação clínica e avaliação do paciente.",
+    preco:4.99,
+    imagem:"https://drogariamoderna.vtexassets.com/arquivos/ids/262967/7896523216812_1.jpg?v=638913751637530000"
+  },
+  {
+    nome:"GEROVITAL c/30",
+    descricao:"Suplemento vitamínico em comprimidos. Auxilia na reposição de vitaminas e minerais, contribuindo para o bem-estar e disposição diária. Posologia: uso adulto, geralmente 1 comprimido ao dia, ou conforme orientação de profissional de saúde.",
+    preco:54.60,
+    imagem:"https://drogariasp.vteximg.com.br/arquivos/ids/1223651-1000-1000/716910---Polivitaminico-Gerovital-30-Capsulas-2.jpg.jpg?v=638814651795300000"
+  },
+  {
+    nome:"MINOXIDIL",
+    descricao:"Solução de uso tópico indicada para auxílio no tratamento da alopecia e estímulo ao crescimento capilar. Posologia: aplicação no couro cabeludo 1 a 2 vezes ao dia, conforme concentração e orientação de profissional habilitado.",
+    preco:56.70,
+    imagem:"https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/96/56/96569_minoxidil-50ml-p124937_z1_638367558812954875.webp"
+  },
+  {
+    nome:"MELATONINA",
+    descricao:"Suplemento alimentar que auxilia na regulação do ciclo do sono e ritmo circadiano. Posologia: uso adulto, geralmente 1 a 2 mg antes de dormir, podendo variar conforme necessidade e orientação profissional.",
+    preco:48.90,
+    imagem:"https://product-data.raiadrogasil.io/images/3711423.webp"
+  },
+  {
+  nome:"AEROLIN SPRAY",
+  descricao:"Broncodilatador utilizado para alívio de crises de asma e falta de ar. Indicado também para bronquite e outras doenças respiratórias. Posologia: uso inalatório conforme orientação médica ou bula.",
+  preco:28.90,
+  imagem:"https://io.convertiez.com.br/m/drogariascampea/shop/products/images/388/medium/aerolin-100mcg-spray-com-200-doses-80014951_36984.jpeg"
+},
+{
+  nome:"ANNITA COMPRIMIDO ORAL",
+  descricao:"Medicamento antiparasitário indicado para tratamento de verminoses e infecções intestinais causadas por parasitas. Posologia: utilizar conforme orientação médica e bula.",
+  preco:91.12,
+  imagem:"https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/93/66/93662_annita-500mg-c-6cpr-pbm-p71335_m1_638372862907184758.webp"
+},
+{
+  nome:"BUCLINA 25mg",
+  descricao:"Medicamento utilizado para estimular o apetite e auxiliar no ganho de peso. Posologia: uso adulto e pediátrico conforme orientação médica ou bula.",
+  preco:23.09,
+  imagem:"img/medicamentos/buclina25.jpeg"
+},
+{
+  nome:"BUSCOPAN COMPOSTO COMPRIMIDO",
+  descricao:"Medicamento indicado para alívio de cólicas, dores abdominais e espasmos musculares. Posologia: utilizar conforme orientação médica ou bula.",
+  preco:31.39,
+  imagem:"https://product-data.raiadrogasil.io/images/6936879.webp"
+},
+{
+  nome:"BUSCOPAN COMPOSTO GOTAS",
+  descricao:"Medicamento utilizado no alívio de cólicas, dores e desconfortos abdominais. Posologia: uso oral em gotas conforme orientação médica ou bula.",
+  preco:32.48,
+  imagem:"https://d16w7cuzwgzfcy.cloudfront.net/Custom/Content/Products/19/31/193129_buscopan-composto-20ml-p30921_m4_639130065919589302.webp"
+},
+{
+  nome:"COBATIN LIQUIDO",
+  descricao:"Suplemento vitamínico utilizado para auxiliar na recuperação nutricional e estimular o apetite. Posologia: utilizar conforme orientação médica ou bula.",
+  preco:23.00,
+  imagem:"img/medicamentos/cobatin.jpeg"
+},
+{
+  nome:"COBAVITAL COMPRIMIDO c/16",
+  descricao:"Medicamento indicado para estimular o apetite e auxiliar no ganho de peso. Posologia: utilizar conforme orientação médica ou bula.",
+  preco:24.00,
+  imagem:"https://product-data.raiadrogasil.io/images/17406028.webp"
+},
+{
+  nome:"CORUS 50mg",
+  descricao:"Medicamento utilizado no tratamento da pressão alta e proteção cardiovascular. Posologia: uso adulto conforme orientação médica.",
+  preco:10.00,
+  imagem:"https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/96/46/96469_corus-50mg-c-30cpr-p74599_m1_638290669644316347.webp"
+},
+{
+  nome:"DEXCLO+BETAMETASONA XAROPE",
+  descricao:"Medicamento antialérgico e anti-inflamatório indicado para alergias respiratórias, coceiras e irritações. Posologia: utilizar conforme orientação médica ou bula.",
+  preco:7.99,
+  imagem:"https://cdn.dooca.store/63414/products/maleto-de-dexclorfeniramina.png?v=1737392824000"
+},
+{
+  nome:"GLIFAGE XR 500mg",
+  descricao:"Medicamento utilizado no controle da diabetes tipo 2, auxiliando na redução dos níveis de açúcar no sangue. Posologia: uso adulto conforme orientação médica.",
+  preco:9.99,
+  imagem:"https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/98/98/98987_glifage-xr-500mg-c-30cpr-p88475_m1_638291797904035236.webp"
+},
+{
+  nome:"NEOSORO",
+  descricao:"Solução nasal indicada para aliviar congestão nasal e auxiliar na limpeza das vias respiratórias. Posologia: uso nasal conforme orientação da bula.",
+  preco:5.00,
+  imagem:"data:image/jpeg;base64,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"
+},
+{
+  nome:"NARIX",
+  descricao:"Descongestionante nasal utilizado para aliviar nariz entupido e facilitar a respiração. Posologia: uso nasal conforme orientação da bula.",
+  preco:3.00,
+  imagem:"https://farmaconde.vtexassets.com/arquivos/ids/240447/7896523202600_01.jpg?v=639070271554230000"
+},
+{
+  nome:"DORFLEX MAX",
+  descricao:"Analgésico e relaxante muscular indicado para dores musculares, tensão e dores de cabeça. Posologia: utilizar conforme orientação médica ou bula.",
+  preco:18.00,
+  imagem:"https://drogal.vtexassets.com/arquivos/ids/258847/141166.jpg?v=638884488925870000"
+},
+{
+  nome:"DORFLEX C/36",
+  descricao:"Medicamento indicado para alívio de dores musculares, dores de cabeça e tensões. Posologia: uso adulto conforme orientação médica ou bula.",
+  preco:26.57,
+  imagem:"https://www.drogariaminasbrasil.com.br/media/webp/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/image/55668065f/analgesico-dorflex-36-comprimidos_jpg.webp"
+},
+{
+  nome:"ALERGALIV 10mg",
+  descricao:"Medicamento antialérgico indicado para alívio de sintomas como coriza, espirros, coceira e rinite alérgica. Posologia: utilizar conforme orientação médica ou bula.",
+  preco:2.99,
+  imagem:"https://uploads.consultaremedios.com.br/product_variation_images/full/d027782efc3f13c7d7a4d3c98d3f565b35a24e5e.jpg?1617038141"
+},
+{
+  nome:"EXPEC XAROPE",
+  descricao:"Xarope expectorante indicado para auxiliar na eliminação do catarro e aliviar sintomas de tosse. Posologia: utilizar conforme orientação médica ou bula.",
+  preco:30.00,
+  imagem:"https://product-data.raiadrogasil.io/images/7979483.webp"
+},
+{
+  nome:"BUTACID 200mg",
+  descricao:"Medicamento indicado para alívio de dores e inflamações. Posologia: utilizar conforme orientação médica ou bula.",
+  preco:15.60,
+  imagem:"https://s3.sa-east-1.amazonaws.com/gofind.img.repo/789804979468.png"
+},
+{
+  nome:"NIMESULIDA 100MG",
+  descricao:"Anti-inflamatório indicado para alívio de dores, inflamações e febre. Posologia: uso adulto conforme orientação médica ou bula.",
+  preco:2.99,
+  imagem:"https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/92/80/92802_nimesulida-100mg-c-12-comp-p123105_m1_638288103292029650.webp"
+},
+{
+  nome:"LOSARTANA 50mg",
+  descricao:"Medicamento utilizado no tratamento da pressão alta e proteção cardiovascular. Posologia: uso adulto conforme orientação médica.",
+  preco:4.00,
+  imagem:"https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/15/83/158340_losartana-potassica-50mg-c-30cpr-p67181_m3_638319294126709090.webp"
+},
+{
+  nome:"SIMETICONA GOTAS",
+  descricao:"Medicamento indicado para alívio de gases, estufamento e desconforto abdominal. Posologia: uso oral conforme orientação médica ou bula.",
+  preco:4.00,
+  imagem:"https://cimedremedios.com.br/wp-content/uploads/2025/05/simeticona-GOTAS-75mg-ml-15mL-3.png"
+},
+{
+  nome:"VICK VAPORUB LATA",
+  descricao:"Pomada indicada para aliviar sintomas de gripe, resfriado, congestão nasal e tosse. Pode ser aplicada no peito, pescoço e costas conforme orientação da bula.",
+  preco:20.00,
+  imagem:"https://farma22.vtexassets.com/arquivos/ids/192732-800-auto?v=639057100297430000&width=800&height=auto&aspect=true"
+},
+{
+  nome:"VICK VAPORUB INALADOR",
+  descricao:"Inalador nasal indicado para auxiliar no alívio da congestão nasal e facilitar a respiração. Posologia: utilizar conforme orientação da bula.",
+  preco:22.00,
+  imagem:"https://www.drogaraia.com.br/_next/image?url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F18392965.webp&w=3840&q=40"
+},
+{
+  nome:"CIMEGRIPE RUB 12g",
+  descricao:"Pomada utilizada para auxiliar no alívio de sintomas de gripe, resfriado, congestão nasal e tosse. Aplicar conforme orientação da bula.",
+  preco:10.00,
+  imagem:"https://paguemenos.vtexassets.com/arquivos/ids/851643/cimegripe-rub-12g-principal.jpg?v=638512188129670000"
+},
+{
+  nome:"GRIPALCE C/20",
+  descricao:"Medicamento indicado para alívio dos sintomas de gripe e resfriado, como dor, febre, congestão nasal e mal-estar. Posologia: utilizar conforme orientação da bula.",
+  preco:8.00,
+  imagem:"https://uploads.consultaremedios.com.br/product_variation_images/full/f3776ac8aa0cec18bb1bb7d774b052441e97de0d.jpg?1663183622"
+},
+{
+  nome:"CAIXA DE MÁSCARA DESCARTÁVEL C/50",
+  descricao:"Máscaras descartáveis indicadas para proteção contra poeira, gotículas e partículas do ambiente. Ideal para uso diário em ambientes públicos, clínicas, farmácias e cuidados gerais de higiene.",
+  preco:15.00,
+  imagem:"https://images.tcdn.com.br/img/img_prod/1231250/mascara_tripla_descartavel_com_filtro_caixa_com_50_unidades_4296_1_4c6fa50cf5befa5b038d00f9dd00be91.jpg"
+},
+{
+  nome:"CAIXA DE LUVA C/100",
+  descricao:"Luvas descartáveis indicadas para procedimentos, higiene e proteção das mãos. Ideal para uso em farmácias, clínicas, manipulação de alimentos e limpeza.",
+  preco:40.00,
+  imagem:"https://althis.cdn.magazord.com.br/img/2021/05/produto/2079/12078-12081-12084-12087-luva-proc-latex-com-talco-medix.jpg?ims=fit-in/800x800/filters:fill(white)"
+},
+{
+  nome:"ÁGUA ARDENTE SOBRAL 30ml",
+  descricao:"Solução tradicional utilizada para massagens e alívio da sensação de cansaço muscular. Proporciona sensação refrescante e relaxante.",
+  preco:6.70,
+  imagem:"https://www.laboratoriosobral.com.br/wp-content/uploads/2023/04/AGUALEMA-30ML-SOBRAL.jpg"
+},
+{
+  nome:"ÁGUA ARDENTE SOBRAL 100ml",
+  descricao:"Solução tradicional indicada para massagens corporais, ajudando a proporcionar sensação de alívio muscular e refrescância.",
+  preco:14.60,
+  imagem:"https://www.laboratoriosobral.com.br/wp-content/uploads/2023/04/AGUALEMA-100ML-SOBRAL-1000x1000.jpg"
+},
+{
+  nome:"ÁGUA ARDENTE SOBRAL 200ml",
+  descricao:"Produto utilizado em massagens corporais para auxiliar no relaxamento muscular e proporcionar sensação refrescante e confortável.",
+  preco:18.90,
+  imagem:"https://www.laboratoriosobral.com.br/wp-content/uploads/2023/04/AGUALEMA-200ML-SOBRAL-1000x1000.jpg"
+},
+{
+  nome:"APARELHO DE PRESSÃO PREMIUM - PULSO",
+  descricao:"Aparelho digital de pulso indicado para medição rápida e prática da pressão arterial e frequência cardíaca em casa.",
+  preco:98.00,
+  imagem:"https://casaevideodigital.vteximg.com.br/arquivos/ids/208051-400-400/Aparelho-de-Pressao-Digital-de-Pulso-Automatico-Premium-BPSP21-c.jpg?v=637260226980600000"
+},
+{
+  nome:"APARELHO DE PRESSÃO G-TECH - BRAÇO",
+  descricao:"Monitor digital automático de braço para aferição precisa da pressão arterial e batimentos cardíacos. Fácil de usar e ideal para acompanhamento diário.",
+  preco:178.00,
+  imagem:"https://images.tcdn.com.br/img/img_prod/1058992/90_aparelho_de_presso_digital_automtico_de_brao_g_tec_1_20260506165832_f74314ec76bc.png"
+},
+{
+  nome:"APARELHO DE GLICEMIA - G-TECH FREE",
+  descricao:"Aparelho medidor de glicemia desenvolvido para monitoramento rápido e eficiente dos níveis de açúcar no sangue.",
+  preco:60.00,
+  imagem:"https://www.drogaraia.com.br/_next/image?url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F3454870.webp&w=3840&q=40"
+},
+{
+  nome:"VITAXOC C",
+  descricao:"Suplemento vitamínico com vitamina C, indicado para auxiliar no fortalecimento da imunidade e reposição vitamínica diária.",
+  preco:6.00,
+  imagem:"https://www.drogasil.com.br/_next/image?url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F4577075.webp&w=3840&q=40"
+},
+{
+  nome:"REDOXON TRIPLA AÇÃO",
+  descricao:"Suplemento efervescente com vitaminas e minerais que auxiliam no fortalecimento do sistema imunológico e disposição diária.",
+  preco:18.00,
+  imagem:"https://www.drogariacristalonline.com.br/cristalonline/fotos/Redoxon-tripla-acao-10-comprimidos-efervescentes-1631129073__388972.png"
+},
+{
+  nome:"VITER C GOTAS",
+  descricao:"Suplemento de vitamina C em gotas indicado para auxiliar na imunidade e complementar a ingestão diária de vitaminas.",
+  preco:6.00,
+  imagem:"https://drogal.vtexassets.com/arquivos/ids/189868/53950.png?v=638387874622530000"
+},
+{
+  nome:"TYLEMAXY (PARACETAMOL) GOTAS",
+  descricao:"Medicamento indicado para redução da febre e alívio de dores leves a moderadas, como dores de cabeça, musculares e resfriados.",
+  preco:3.99,
+  imagem:"https://paguemenos.vtexassets.com/arquivos/ids/634914/COD-PMENOS-32018-8-TYLEMAX-GOTAS.jpg?v=637967084334830000"
+},
+{
+  nome:"IBUPROFENO 100mg/mL GOTAS",
+  descricao:"Anti-inflamatório e analgésico indicado para alívio de dores, febre e inflamações em adultos e crianças conforme orientação médica.",
+  preco:8.00,
+  imagem:"https://www.drogarianovaesperanca.com.br/imagens-complete/315x315/ibuprofeno-gotas-100mg-com-20ml-431e753b6d.jpg"
+},
+{
+  nome:"ABERALGINA (DIPIRONA) GOTAS",
+  descricao:"Medicamento indicado para alívio de dores e redução da febre, proporcionando ação rápida e eficaz.",
+  preco:5.00,
+  imagem:"https://io.convertiez.com.br/m/farmaciasheroos/shop/products/images/58540/medium/aberalgina-gotas-500mgml-10ml_8514.jpg"
+},
+{
+  nome:"DIPIRONA 1G CAIXA",
+  descricao:"Medicamento analgésico e antitérmico indicado para aliviar dores e reduzir a febre de forma eficaz.",
+  preco:8.90,
+  imagem:"https://farma22.vtexassets.com/arquivos/ids/188460-800-auto?v=638641111617600000&width=800&height=auto&aspect=true"
+},
+{
+  nome:"TYFLEN 750MG (PARACETAMOL) CAIXA",
+  descricao:"Medicamento indicado para alívio de dores e redução da febre, atuando de forma rápida e eficiente.",
+  preco:7.00,
+  imagem:"https://qualidoc-plataforma.s3.us-east-2.amazonaws.com/attachments/4b0190d9-e3f2-4969-b0e1-7203c3957461.png"
+},
+{
+  nome:"HISTAMIN XAROPE",
+  descricao:"Antialérgico em xarope indicado para aliviar sintomas de alergias como coriza, espirros, coceiras e irritações.",
+  preco:15.00,
+  imagem:"https://farmaciasaorafael.vtexassets.com/arquivos/ids/165819-800-450?v=638920048598900000&width=800&height=450&aspect=true"
+},
+{
+  nome:"OMEPRAZOL 20MG c/28",
+  descricao:"Medicamento indicado para redução da acidez estomacal, auxiliando no tratamento de gastrite, refluxo e azia.",
+  preco:5.00,
+  imagem:"https://portal.zilfarma.com/9780-home_default/omeprazol-20mg-c28caps-100.webp"
+},
+{
+  nome:"LAVITAN CABELOS E UNHAS c/60",
+  descricao:"Suplemento vitamínico desenvolvido para auxiliar no fortalecimento dos cabelos e unhas, contribuindo para crescimento saudável.",
+  preco:35.60,
+  imagem:"https://drogariaspacheco.vteximg.com.br/arquivos/ids/1391425-1000-1000/587656---Lavitan-Mais-Hair-Cabelos-e-Unhas-60-Capsulas-.jpg.jpg?v=638779976430300000"
+},
+{
+  nome:"TADALAFILA 20MG c/4",
+  descricao:"Medicamento indicado para tratamento da disfunção erétil, auxiliando na melhora do desempenho sexual masculino.",
+  preco:5.00,
+  imagem:"https://http2.mlstatic.com/D_NQ_NP_976303-MLB81283382087_122024-O.webp"
+},
+{
+  nome:"ALGY FLANDERIL (IBUPROFENO) 600mg",
+  descricao:"Anti-inflamatório e analgésico indicado para alívio de dores musculares, inflamações e febre.",
+  preco:6.70,
+  imagem:"https://farmaciaindiana.vtexassets.com/arquivos/ids/338017/ALGY-FLANDERIL.jpg?v=638701438217900000"
+},
+{
+  nome:"AMBROL 30/5mL ADULTO",
+  descricao:"Xarope expectorante indicado para auxiliar na eliminação do catarro e aliviar sintomas de tosse produtiva.",
+  preco:10.00,
+  imagem:"https://cdn.ultrafarma.com.br/static/produtos/820490/large-638889587094293379-820490_2.png"
+},
+{
+  nome:"CETOBETA CREME",
+  descricao:"Creme dermatológico indicado para aliviar irritações, coceiras e inflamações na pele conforme orientação médica.",
+  preco:12.00,
+  imagem:"https://cdn.awsli.com.br/2500x2500/1796/1796570/produto/82817351/1-creme-pv6f9clch5.png"
+},
+{
+  nome:"NISTATINA + ÓXIDO DE ZINCO POMADA",
+  descricao:"Pomada indicada para prevenção e tratamento de assaduras, ajudando a proteger e restaurar a pele.",
+  preco:13.99,
+  imagem:"https://www.drogaraia.com.br/_next/image?url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F10857187.webp&w=3840&q=40"
+},
+{
+  nome:"AMBROL 15/5mL INFANTIL",
+  descricao:"Xarope infantil expectorante indicado para auxiliar na eliminação do catarro e aliviar a tosse.",
+  preco:10.00,
+  imagem:"https://nivelepoc.vtexassets.com/arquivos/ids/352577-800-1067?v=638931020603000000&width=800&height=1067&aspect=true"
+},
+{
+  nome:"NAPROXENO SÓDICO 550mg",
+  descricao:"Medicamento anti-inflamatório indicado para alívio de dores musculares, inflamações e cólicas.",
+  preco:13.99,
+  imagem:"https://drogariaspacheco.vteximg.com.br/arquivos/ids/1375526-1000-1000/142786-naproxeno-sodico-550mg-generico-Neo-Quimica-20-comprimidos-1.jpg.jpg?v=638729864330870000"
+},
+{
+  nome:"INFRALAX c/30",
+  descricao:"Laxante indicado para auxiliar no funcionamento intestinal e aliviar casos de prisão de ventre.",
+  preco:10.00,
+  imagem:"https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/99/63/99635_infralax-c-30-cpr-p67157_s1_638292439127718544.webp"
+},
+{
+  nome:"IMOSEC 2MG c/12",
+  descricao:"Medicamento indicado para controle e alívio de episódios de diarreia aguda e desconfortos intestinais.",
+  preco:13.00,
+  imagem:"https://farmaconde.vtexassets.com/arquivos/ids/220728/7896212478750_1.jpg.jpg?v=638780883871670000"
+},
+{
+  nome:"FORXIGA 10mg",
+  descricao:"Medicamento indicado para auxiliar no controle da diabetes tipo 2, conforme orientação médica.",
+  preco:128.00,
+  imagem:"https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/98/95/98950_forxiga-10mg-c-30cpr-p96765_m1_638291780236398776.webp"
+},
+{
+  nome:"DAPAGLIFLOZINA 10mg",
+  descricao:"Medicamento utilizado no controle da diabetes tipo 2, auxiliando na redução dos níveis de açúcar no sangue.",
+  preco:88.90,
+  imagem:"https://images2.farmaciasapp.com.br/img-cache/file-692d5123560776.98876741_30a4fa077cbdac70b66a6d1d50711769.jpg?hash=d462d7867309cdf86be8285af4bc14fc"
+},
+{
+  nome:"HIDROCLOROTIAZIDA 25mg",
+  descricao:"Medicamento diurético utilizado no controle da pressão arterial e no tratamento da retenção de líquidos, auxiliando na eliminação do excesso de água pelo organismo.",
+  preco:3.00,
+  imagem:"https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/88/63/88638_hidroclorotiazida-25-mg-c-30-cp-p61234_m1_638266456731705511.webp"
+},
+{
+  nome:"TOUCA DESCARTÁVEL c/100 UNID.",
+  descricao:"Touca descartável indicada para proteção e higiene em procedimentos clínicos, laboratoriais e estéticos, ajudando a evitar contaminações.",
+  preco:23.00,
+  imagem:"https://m.media-amazon.com/images/I/51xAwCBwI-L._AC_SX569_.jpg"
+},
+{
+  nome:"ALGODÃO ROLETE 1",
+  descricao:"Algodão em formato rolete utilizado em procedimentos odontológicos para absorção de saliva, isolamento e limpeza durante atendimentos.",
+  preco:10.57,
+  imagem:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMXC3zWrcmiwzhzV43Ya1ZeGTvmBycNPV-rg&s"
+},
+{
+  nome:"ALGODÃO ROLETE 2",
+  descricao:"Algodão em formato rolete utilizado em procedimentos odontológicos para absorção de saliva, isolamento e limpeza durante atendimentos.",
+  preco:19.90,
+  imagem:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG8-97OiBM6u62ILYc6Q8YvOk40uwzwj7wpQ&s"
+},
+{
+  nome:"ANTISSÉPTICO CLOREXIDINA BUCAL 0,12%",
+  descricao:"Solução antisséptica bucal indicada para auxiliar na higiene oral, ajudando no combate às bactérias e na prevenção de placa bacteriana e gengivite.",
+  preco:25.21,
+  imagem:"https://cdn.dentalcremer.com.br/produtos/550/antisseptico-bucal-riohex-gard-0-12-rioquimica-427332-dental-cremer.jpg"
+},
+{
+  nome:"SORO FISIOLOGICO 500ML (6 unidades)",
+  descricao:"Solução fisiológica estéril indicada para lavagem nasal, limpeza de ferimentos, hidratação e uso em procedimentos hospitalares e clínicos.",
+  preco:44.00,
+  imagem:"https://m.media-amazon.com/images/I/51asrfKUFpL.jpg"
+},
+{
+  nome:"BABADOR",
+  descricao:"Babador descartável utilizado em procedimentos odontológicos e clínicos para proteção do paciente contra respingos e resíduos.",
+  preco:0.00,
+  imagem:"img/medicamentos/BABADOR.jpg"
+},
+{
+  nome:"SUGADOR",
+  descricao:"Sugador descartável utilizado em procedimentos odontológicos para auxiliar na remoção de saliva e líquidos, proporcionando maior conforto ao paciente.",
+  preco:0.00,
+  imagem:"img/medicamentos/SUGADOR.jpg"
+},
+];
+
+const container = document.getElementById("produtos");
+
+function renderizarProdutos(lista){
+  
+  container.innerHTML = "";
+
+  lista.forEach(p => {
+
+    container.innerHTML += `
+    <div class="card">
+
+      <img src="${p.imagem}">
+      <h3>${p.nome}</h3>
+
+      <div class="preco">
+        R$ ${p.preco.toFixed(2).replace(".", ",")}
+      </div>
+
+      <button onclick="abrirModal('${p.nome}','${p.descricao}','R$ ${p.preco.toFixed(2).replace(".", ",")}','${p.imagem}')">
+        Ver Produto
+      </button>
+
+    </div>
+    `;
+  });
+
+}
+
+renderizarProdutos(produtos);
+
+function abrirModal(nome, desc, preco, img){
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("modal-nome").innerText=nome;
+  document.getElementById("modal-desc").innerText=desc;
+  document.getElementById("modal-preco").innerText=preco;
+  document.getElementById("modal-img").src=img;
+}
+
+function fecharModal(){
+  document.getElementById("modal").style.display="none";
+}
+function pesquisarProdutos(){
+
+  const valor = document
+    .getElementById("pesquisa")
+    .value
+    .toLowerCase();
+
+  const filtrados = produtos.filter(produto => 
+    produto.nome.toLowerCase().includes(valor)
+  );
+
+  renderizarProdutos(filtrados);
+
+}
+
+</script>
+
+</body>
+</html>

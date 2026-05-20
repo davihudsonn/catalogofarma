@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo - Farmácia</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+/* ===== BODY ===== */
+
+body{
+  background: linear-gradient(to bottom, #f5f7fb, #eef3ff);
+  overflow-x: hidden;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  background: linear-gradient(135deg, #1E4FA8, #2F6FDB);
+
+  color: white;
+
+  padding: 35px 20px;
+
+  text-align: center;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+
+  animation: fadeDown 1s ease;
+}
+
+header h1{
+  font-size: 46px;
+  margin-bottom: 10px;
+}
+
+/* ===== NAV ===== */
+
+nav{
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+
+  background: rgba(47,111,219,0.95);
+
+  padding: 18px;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+nav a{
+  color: white;
+  text-decoration: none;
+
+  font-weight: bold;
+
+  transition: 0.3s;
+
+  position: relative;
+}
+
+nav a::after{
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -6px;
+
+  width: 0%;
+  height: 2px;
+
+  background: white;
+
+  transition: 0.3s;
+}
+
+nav a:hover::after{
+  width: 100%;
+}
+
+nav a:hover{
+  color: #dbeafe;
+
+  transform: translateY(-2px);
+}
+.pesquisa-box{
+  width:100%;
+  display:flex;
+  justify-content:center;
+
+  padding:35px 20px 10px;
+}
+
+.pesquisa-box input{
+  width:100%;
+  max-width:600px;
+
+  padding:16px 22px;
+
+  border:none;
+
+  border-radius:15px;
+
+  font-size:16px;
+
+  outline:none;
+
+  background:white;
+
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+  transition:0.3s;
+}
+
+.pesquisa-box input:focus{
+  transform:translateY(-2px);
+
+  box-shadow:0 12px 25px rgba(30,79,168,0.18);
+
+  border:2px solid #2F6FDB;
+}
+
+/* ===== CONTAINER ===== */
+
+.container{
+  padding: 60px 7%;
+}
+
+/* ===== TITULO ===== */
+
+.titulo{
+  font-size: 45px;
+
+  margin-bottom: 35px;
+
+  color: #1E4FA8;
+
+  position: relative;
+
+  display: inline-block;
+}
+
+.titulo::after{
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -10px;
+
+  width: 70%;
+  height: 5px;
+
+  background: #2F6FDB;
+
+  border-radius: 20px;
+}
+
+/* ===== GRID ===== */
+
+.produtos{
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+  gap:25px;
+}
+
+/* ===== CARD ===== */
+
+.card{
+  background:white;
+
+  border-radius:22px;
+
+  padding:20px;
+
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+  transition:0.4s ease;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:15px;
+
+  align-items:center;
+  text-align:center;
+
+  position: relative;
+
+  overflow: hidden;
+
+  animation: fadeUp 1s ease;
+}
+
+.card::before{
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:-100%;
+
+  width:100%;
+  height:100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.4),
+    transparent
+  );
+
+  transition:0.8s;
+}
+
+.card:hover::before{
+  left:100%;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+
+  box-shadow:0 20px 35px rgba(0,0,0,0.12);
+}
+
+/* ===== IMAGEM ===== */
+
+.card img{
+  width:200px;
+  height:300px;
+
+  object-fit:cover;
+
+  border-radius:15px;
+
+  transition:0.4s;
+}
+
+.card:hover img{
+  transform: scale(1.05);
+}
+
+/* ===== TEXTO ===== */
+
+.card h3{
+  font-size:20px;
+
+  color:#0f172a;
+
+  line-height:1.5;
+}
+
+.card p{
+  font-size:15px;
+
+  color:#475569;
+}
+
+.preco{
+  color:#1E4FA8;
+
+  font-weight:bold;
+
+  font-size:24px;
+}
+
+/* ===== BOTÃO ===== */
+
+button{
+  width:100%;
+
+  padding:13px;
+
+  border:none;
+
+  background: linear-gradient(135deg,#1E4FA8,#2F6FDB);
+
+  color:white;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  transition:0.3s;
+
+  font-size:15px;
+}
+
+button:hover{
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 20px rgba(30,79,168,0.3);
+}
+
+/* ===== MODAL ===== */
+
+/* ===== MODAL ===== */
+
+.modal{
+  display:none;
+
+  position:fixed;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100%;
+
+  background:rgba(0,0,0,0.65);
+
+  justify-content:center;
+  align-items:center;
+
+  z-index:2000;
+
+  padding:20px;
+
+  animation: fadeModal 0.3s ease;
+}
+
+.modal-content{
+  background:white;
+
+  width:100%;
+  max-width:650px;
+
+  max-height:90vh;
+
+  overflow-y:auto;
+
+  padding:25px;
+
+  border-radius:25px;
+
+  text-align:center;
+
+  position:relative;
+
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+
+  animation: modalZoom 0.4s ease;
+}
+
+/* barra de rolagem bonita */
+
+.modal-content::-webkit-scrollbar{
+  width:8px;
+}
+
+.modal-content::-webkit-scrollbar-thumb{
+  background:#2F6FDB;
+  border-radius:10px;
+}
+
+/* IMAGEM */
+
+.modal-content img{
+  width:100%;
+  max-width:320px;
+
+  height:auto;
+
+  object-fit:cover;
+
+  border-radius:18px;
+
+  margin-bottom:20px;
+
+  transition:0.4s;
+}
+
+.modal-content img:hover{
+  transform: scale(1.03);
+}
+
+/* TITULO */
+
+.modal-content h2{
+  font-size:30px;
+
+  color:#0f172a;
+
+  margin-bottom:15px;
+
+  line-height:1.4;
+}
+
+/* DESCRIÇÃO */
+
+.modal-content p{
+  font-size:17px;
+
+  color:#475569;
+
+  line-height:1.8;
+
+  margin-top:10px;
+}
+
+/* BOTÃO FECHAR */
+
+.fechar{
+  position:absolute;
+
+  top:12px;
+  right:18px;
+
+  font-size:34px;
+
+  cursor:pointer;
+
+  color:#334155;
+
+  transition:0.3s;
+
+  z-index:10;
+}
+
+.fechar:hover{
+  transform: rotate(90deg) scale(1.1);
+
+  color:#ef4444;
+}
+
+/* PREÇO */
+
+.modal-preco{
+  margin-top:20px;
+
+  font-size:30px;
+
+  color:#0056f5;
+
+  font-weight:bold;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+  background: linear-gradient(135deg,#1E4FA8,#163d82);
+
+  color:white;
+
+  text-align:center;
+
+  padding:35px 20px;
+
+  margin-top:60px;
+}
+
+footer h3{
+  margin-bottom:10px;
+
+  font-size:30px;
+}
+
+footer p{
+  margin:10px 0;
+
+  line-height:1.7;
+
+  opacity:0.95;
+}
+
+footer hr{
+  margin:25px auto;
+
+  width:80%;
+
+  border:0;
+
+  border-top:1px solid rgba(255,255,255,0.3);
+}
+
+footer a{
+  color:white;
+
+  text-decoration:none;
+
+  transition:0.3s;
+}
+
+footer a:hover{
+  color:#99f6e4;
+}
+
+/* ===== ANIMAÇÕES ===== */
+
+@keyframes fadeDown{
+  from{
+    opacity:0;
+    transform:translateY(-40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes modalZoom{
+  from{
+    opacity:0;
+    transform:scale(0.85);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes fadeModal{
+  from{
+    opacity:0;
+  }
+
+  to{
+    opacity:1;
+  }
+}
+
+/* ===== RESPONSIVO ===== */
+
+@media(max-width:768px){
+
+  .container{
+    padding:40px 20px;
+  }
+
+  .titulo{
+    font-size:36px;
+  }
+
+  .card img{
+    width:100%;
+    height:auto;
+  }
+
+  .modal-content{
+    padding:20px;
+  }
+
+  .modal-content h2{
+    font-size:28px;
+  }
+
+  .modal-content p{
+    font-size:16px;
+  }
+
+  .modal-preco{
+    font-size:28px;
+  }
+
+  nav{
+    flex-wrap:wrap;
+    gap:15px;
+  }
+
+  header h1{
+    font-size:34px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Farmácia Menor Preço</h1>
+</header>
+
+<nav>
+  <a href="index.html">Página Inicial</a>
+  <a href="medicacao.html">Medicações</a>
+  <a href="fraldas.html">Fraldas</a>
+  <a href="cosmeticos.html">Cosméticos</a>
+</nav>
+<div class="pesquisa-box">
+  <input 
+    type="text" 
+    id="pesquisa" 
+    placeholder="Pesquisar..."
+    onkeyup="pesquisarProdutos()"
+  >
+</div>
+
+<div class="container">
+
+  <h2 class="titulo">Cosméticos</h2>
+
+  <div class="produtos" id="produtos"></div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+
+    <span class="fechar" onclick="fecharModal()">&times;</span>
+
+    <img id="modal-img">
+    <h2 id="modal-nome"></h2>
+    <p id="modal-desc"></p>
+    <div class="modal-preco" id="modal-preco"></div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+  <h3>Farmácia Menor Preço</h3>
+
+  <p>
+    Cuidando da sua saúde com qualidade,
+    confiança e os melhores preços.
+  </p>
+
+ <p>
+  <a href="https://maps.app.goo.gl/swaZQ5QCpPo2FYMi9" target="_blank">
+    📍 São Luís - MA
+  </a>
+</p>
+  <p>📞 (98) 98104-4497</p>
+
+  <p>📧 contato@farmaciamenorpreco.com</p>
+
+  <hr>
+
+  <p>© 2026 Farmácia Menor Preço - Todos os direitos reservados.</p>
+
+</footer>
+
+<script>
+
+const produtos = [
+  {
+    nome:"NIVEA ÓLEO DE BANHO",
+    descricao:"Óleo de banho hidratante que limpa delicadamente a pele enquanto proporciona maciez e sensação prolongada de hidratação. Sua fórmula ajuda a evitar o ressecamento, deixando a pele suave, perfumada e com toque sedoso após o banho.",
+    preco:40.00,
+    imagem:"img/cosmeticos/niveaoleodebanho.jpg"
+  },
+  {
+    nome:"SALON LINE CREME DEFINIÇÃO NATURAL",
+    descricao:"Creme para pentear desenvolvido especialmente para cabelos cacheados e crespos, oferecendo definição intensa, hidratação profunda e controle do frizz. Ideal para manter os fios alinhados, macios e com brilho natural durante todo o dia.",
+    preco:35.00,
+    imagem:"img/cosmeticos/cremedefnaturalsalonline.webp"
+  },
+  {
+    nome:"SALON LINE CACHOS DEFINIDOS MELANCIA",
+    descricao:"Creme capilar enriquecido com extrato de melancia, perfeito para definir os cachos, proporcionar hidratação intensa e reduzir o ressecamento dos fios. Sua fórmula ajuda a manter os cabelos leves, brilhantes e com aparência saudável.",
+    preco:37.00,
+    imagem:"img/cosmeticos/salonlinemelancia.png"
+  },
+  {
+    nome:"DESODORANTE AEROSOL REXONA V8",
+    descricao:"Desodorante aerosol com tecnologia de proteção prolongada contra suor e mau odor, oferecendo sensação de frescor ao longo do dia. Ideal para a rotina diária, possui fragrância marcante e secagem rápida sem deixar resíduos.",
+    preco:15.00,
+    imagem:"img/cosmeticos/desodoranterexonav8.png"
+  },
+
+  {
+    nome:"SABONETE DOVE ORIGINAL",
+    descricao:"Sabonete em barra com ¼ de creme hidratante, limpa suavemente enquanto ajuda a manter a hidratação natural da pele. Deixa a pele macia, nutrida e com toque aveludado.",
+    preco:4.50,
+    imagem:"https://io.convertiez.com.br/m/drogariaveracruz/shop/products/images/10755/medium/sabonete-em-barra-dove-original-90g_5417.png"
+  },
+  {
+    nome:"CREME DENTAL COLGATE TRIPLA AÇÃO",
+    descricao:"Creme dental que ajuda a combater cáries, remover manchas e proporcionar hálito fresco. Oferece proteção diária completa para dentes mais saudáveis.",
+    preco:6.90,
+    imagem:"https://product-data.raiadrogasil.io/images/9776539.webp"
+  },
+  {
+    nome:"SHAMPOO SEDA CERAMIDAS",
+    descricao:"Shampoo hidratante que fortalece os fios, reduz o ressecamento e proporciona brilho intenso. Ideal para uso diário em todos os tipos de cabelo.",
+    preco:18.00,
+    imagem:"https://drogariaspacheco.vteximg.com.br/arquivos/ids/1418814-1000-1000/548995---Shampoo-Seda-S-O-S-Ceramidas-325ml-1.jpg?v=638852518485270000"
+  },
+  {
+    nome:"CONDICIONADOR SEDA CERAMIDAS",
+    descricao:"Condicionador nutritivo que desembaraça os fios, deixando o cabelo mais macio, leve e com aparência saudável. Ajuda a manter a hidratação por mais tempo.",
+    preco:19.00,
+    imagem:"https://drogariaspacheco.vteximg.com.br/arquivos/ids/1418821-1000-1000/549142---Condicionador-Seda-S-O-S-Ceramidas-325ml-1.jpg?v=638852519219670000"
+  },
+  {
+    nome:"CREME HIDRATANTE NIVEA LATA AZUL",
+    descricao:"Hidratante corporal clássico que proporciona hidratação intensa e duradoura, ajudando a proteger a pele contra o ressecamento. Ideal para uso diário.",
+    preco:28.00,
+    imagem:"https://static.jetfarma.com.br/media/catalog/product/cache/928a8c279c399d896117ba62b5912c8a/2/7/27831_detalhes.jpg"
+  },
+  {
+    nome:"ÓLEO CORPORAL PAIXAO",
+    descricao:"Óleo corporal suave que hidrata e protege a pele, deixando-a macia e com toque sedoso. Pode ser usado após o banho para melhor absorção.",
+    preco:22.00,
+    imagem:"https://drogariaspacheco.vteximg.com.br/arquivos/ids/1258521-1000-1000/378461---oleo-Corporal-de-Amendoas-Paixao-Tentadora-acao-desodorante-200ml_0004_651f152d4e55b90c0b19a0ea_1.png?v=638460186826070000"
+  },
+  {
+    nome:"LOÇÃO HIDRATANTE PAIXAO",
+    descricao:"Loção hidratante com aveia coloidal que ajuda a restaurar a barreira natural da pele, proporcionando hidratação profunda e duradoura.",
+    preco:32.00,
+    imagem:"https://product-data.raiadrogasil.io/images/3512043.webp"
+  },  
+  {
+    nome:"DESODORANTE CORPORAL TABU",
+    descricao:"Desodorante antitranspirante que oferece proteção prolongada contra suor e odor, mantendo a sensação de frescor ao longo do dia.",
+    preco:12.00,
+    imagem:"https://www.drogaraia.com.br/_next/image?url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F3945059.webp&w=3840&q=40"
+  },
+];
+const container = document.getElementById("produtos");
+function renderizarProdutos(lista){
+  
+  container.innerHTML = "";
+
+  lista.forEach(p => {
+
+    container.innerHTML += `
+    <div class="card">
+
+      <img src="${p.imagem}">
+      <h3>${p.nome}</h3>
+
+      <div class="preco">
+        R$ ${p.preco.toFixed(2).replace(".", ",")}
+      </div>
+
+      <button onclick="abrirModal('${p.nome}','${p.descricao}','R$ ${p.preco.toFixed(2).replace(".", ",")}','${p.imagem}')">
+        Ver Produto
+      </button>
+
+    </div>
+    `;
+  });
+
+}
+
+renderizarProdutos(produtos);
+
+function abrirModal(nome, desc, preco, img){
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("modal-nome").innerText=nome;
+  document.getElementById("modal-desc").innerText=desc;
+  document.getElementById("modal-preco").innerText=preco;
+  document.getElementById("modal-img").src=img;
+}
+
+function fecharModal(){
+  document.getElementById("modal").style.display="none";
+}
+function pesquisarProdutos(){
+
+  const valor = document
+    .getElementById("pesquisa")
+    .value
+    .toLowerCase();
+
+  const filtrados = produtos.filter(produto => 
+    produto.nome.toLowerCase().includes(valor)
+  );
+
+  renderizarProdutos(filtrados);
+
+}
+
+</script>
+
+</body>
+</html>
