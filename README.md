@@ -39,7 +39,7 @@ Adicione aqui algumas imagens do projeto.
 
 ### Página Inicial
 
-<img src="images/principal.png" alt="Página Inicial" width="800"/>
+<img src="./images/principal.png" alt="Página inicial do Catálogo de Farmácia" width="900">
 
 ### Catálogo de Produtos
 
