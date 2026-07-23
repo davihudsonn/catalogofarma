@@ -35,24 +35,6 @@ Os produtos estão distribuídos por categorias e são exibidos de forma intuiti
 
 ---
 
-## 📸 Demonstração
-
-### Página Inicial
-
-<p align="center">
-  <img src="./images/principal.png" alt="Página Inicial do Catálogo de Farmácia" width="900">
-</p>
-
----
-
-### Catálogo de Medicamentos
-
-<p align="center">
-  <img src="./images/medicamentos.png" alt="Catálogo de Medicamentos" width="900">
-</p>
-
----
-
 ## 🌐 Acesse o projeto
 
 **Deploy:** https://catalogofarma-7kl2.vercel.app
