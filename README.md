@@ -2,6 +2,8 @@
 
 Projeto desenvolvido utilizando **HTML**, **CSS** e **JavaScript**, simulando um catálogo online de uma farmácia. A aplicação permite visualizar diferentes categorias de produtos, como medicamentos, cosméticos e fraldas, exibindo informações como nome, descrição e preço de cada item.
 
+🌐 **Acesse a demonstração:** https://catalogofarma-7kl2.vercel.app
+
 ---
 
 ## 📖 Sobre o projeto
@@ -22,36 +24,38 @@ Os produtos estão distribuídos por categorias e são exibidos de forma intuiti
 
 ## ✨ Funcionalidades
 
-- 📦 Catálogo de produtos
-- 💊 Exibição de medicamentos
-- 🧴 Seção de cosméticos
+- 💊 Catálogo de medicamentos
+- 🧴 Catálogo de cosméticos
 - 👶 Catálogo de fraldas
-- 💰 Visualização de preços
-- 📝 Descrição dos produtos
+- 💰 Exibição de preços dos produtos
+- 📝 Descrição detalhada dos produtos
 - 📱 Interface responsiva
-- 🎨 Layout moderno e organizado
+- 🎨 Layout moderno e intuitivo
+- 🔗 Navegação entre categorias
 
 ---
 
 ## 📸 Demonstração
 
-Adicione aqui algumas imagens do projeto.
-
 ### Página Inicial
 
-<img src="./images/principal.png" alt="Página inicial do Catálogo de Farmácia" width="900">
+<p align="center">
+  <img src="./images/principal.png" alt="Página Inicial do Catálogo de Farmácia" width="900">
+</p>
 
-### Catálogo de Produtos
+---
 
-<img src="images/catalogo.png" alt="Catálogo" width="800"/>
+### Catálogo de Medicamentos
+
+<p align="center">
+  <img src="./images/medicamentos.png" alt="Catálogo de Medicamentos" width="900">
+</p>
 
 ---
 
 ## 🌐 Acesse o projeto
 
-Caso esteja publicado na Vercel:
-
-**https://catalogofarma-7kl2.vercel.app**
+**Deploy:** https://catalogofarma-7kl2.vercel.app
 
 ---
 
@@ -63,7 +67,7 @@ Caso esteja publicado na Vercel:
 git clone https://github.com/davihudsonn/catalogofarma.git
 ```
 
-2. Entre na pasta
+2. Entre na pasta do projeto
 
 ```bash
 cd catalogofarma
@@ -80,19 +84,20 @@ Este projeto foi desenvolvido para praticar:
 - Estruturação de páginas com HTML5;
 - Estilização utilizando CSS3;
 - Manipulação de elementos com JavaScript;
-- Organização de produtos em um catálogo;
+- Organização de produtos em um catálogo online;
 - Desenvolvimento de interfaces responsivas.
 
 ---
 
 ## 📌 Melhorias futuras
 
-- Sistema de pesquisa de produtos;
-- Filtro por categorias;
-- Carrinho de compras;
-- Página individual dos produtos;
-- Integração com banco de dados;
-- Sistema de login para administradores.
+- 🔎 Sistema de pesquisa de produtos;
+- 📂 Filtro por categorias;
+- 🛒 Carrinho de compras;
+- ❤️ Lista de favoritos;
+- 📄 Página individual para cada produto;
+- 🗄️ Integração com banco de dados;
+- 👤 Área administrativa para gerenciamento dos produtos.
 
 ---
 
